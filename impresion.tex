@@ -26,15 +26,45 @@
 
 % -------------------------------------------------------------
 % TAMAÑO DE IMPRESIÓN: página terminada de 195 x 290 mm
-% (reemplaza el A4 de la clase). El ancho de texto queda igual que en A4
-% (150 mm) para que tablas y figuras no se desborden; se achican los
-% márgenes laterales (A4: 35 + 25 mm) y el alto (A4: 27 + 27 mm).
+% (reemplaza el A4 de la clase). Los márgenes son los mismos de la
+% versión A4; el resto de la hoja A3 queda en blanco para el refilado.
 % -------------------------------------------------------------
 \geometry{
     paperwidth=195mm, paperheight=290mm,
-    inner=28mm, outer=17mm,     % interior = lado del lomo
-    top=25mm, bottom=25mm,
+    inner=35mm, outer=25mm,     % interior = lado del lomo
+    top=27mm, bottom=27mm,
 }
+
+% Ajustes para que nada se salga de la caja de texto, que es más angosta
+% que en A4 (135 mm en vez de 150 mm). Solo afectan a esta versión.
+% - las imágenes con tamaño fijo se achican si no entran en el ancho
+\RequirePackage{adjustbox}
+\let\impresionIncludegraphics\includegraphics
+\RenewDocumentCommand{\includegraphics}{O{} m}{%
+    \adjustbox{max width=\linewidth}{\impresionIncludegraphics[#1]{#2}}}
+% - las tablas (dentro de un cuadro) y el diagrama de Gantt se achican
+%   si no entran en el ancho; las que entran quedan igual
+\newif\ifimpresionEnCuadro
+\newcount\impresionNivelTabla
+\newif\ifimpresionAchicada
+\AddToHook{env/table/begin}{\impresionEnCuadrotrue}
+\AddToHook{env/tabular/before}{%
+    \global\advance\impresionNivelTabla 1
+    \ifimpresionEnCuadro\ifnum\impresionNivelTabla=1
+        \global\impresionAchicadatrue
+        \begin{adjustbox}{max width=\linewidth}%
+    \fi\fi}
+\AddToHook{env/tabular/after}{%
+    \global\advance\impresionNivelTabla -1
+    \ifnum\impresionNivelTabla=0 \ifimpresionAchicada
+        \global\impresionAchicadafalse
+        \end{adjustbox}%
+    \fi\fi}
+\AddToHook{env/ganttchart/before}{\begin{adjustbox}{max width=\linewidth}}
+\AddToHook{env/ganttchart/after}{\end{adjustbox}}
+% - los nombres largos con guion bajo (p. ej. V61\_\_m3\_...) pueden
+%   cortarse de línea después de cada guion bajo
+\DeclareRobustCommand{\_}{\ifmmode\mathunderscore\else\textunderscore\allowbreak\fi}
 
 
 % -------------------------------------------------------------
