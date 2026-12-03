@@ -1,0 +1,139 @@
+%!TEX TS-program = pdflatex
+%!TEX encoding = UTF-8 Unicode
+% =============================================================
+%   Proyecto Final de Ingeniería Informática — USAL
+%   VERSIÓN DE IMPRESIÓN: copia de main.tex con la página terminada en
+%   195 x 290 mm (ancho x alto). Genera impresion.pdf, con una página
+%   del libro por hoja y en orden. Para la imprenta, imponerlo en A3:
+%       python3 scripts/imposicion/imponer_a3.py
+%   que genera impresion-A3.pdf (pliegos A3 en orden de cuadernillo).
+%   main.tex sigue siendo la versión digital (A4); los capítulos son los
+%   mismos archivos, así que los cambios de texto se ven en las dos.
+%   Si cambia el orden de los capítulos o los datos de main.tex,
+%   copiarlo también acá.
+%   Archivo principal. Compilar con pdfLaTeX (+ biber + makeglossaries).
+%   En Overleaf: Menú > Compiler > pdfLaTeX. La primera compilación del
+%   plan gratuito puede cortarse a los 20 s: apretar Recompile otra vez
+%   y termina (queda caché). Después cada compilación tarda unos segundos.
+% =============================================================
+
+\documentclass[%
+    language=spanish,   % spanish (por defecto) o english
+    guias=false,         % true: muestra las cajas de guía de la cátedra
+                        % false: las oculta (usar para la ENTREGA FINAL)
+    pdfa=true,         % true: genera PDF/A-2b (más lento; requiere LuaLaTeX)
+]{usal-proyecto-final}
+
+% -------------------------------------------------------------
+% TAMAÑO DE IMPRESIÓN: página terminada de 195 x 290 mm
+% (reemplaza el A4 de la clase; los márgenes se achican en proporción)
+% -------------------------------------------------------------
+\geometry{
+    paperwidth=195mm, paperheight=290mm,
+    inner=30mm, outer=20mm,     % interior = lado del lomo
+    top=25mm, bottom=25mm,
+}
+
+
+% -------------------------------------------------------------
+% DATOS DEL TRABAJO  (completar)
+% -------------------------------------------------------------
+\title{Tinku: una plataforma digital de marketplace educativo para\\
+       conectar estudiantes y tutores académicos a escala nacional}
+\thesisHeader{Facultad de Ingeniería\\Proyecto Final de Ingeniería Informática}
+\academicYear{2026}
+% \graduationDate{17/11/2026} % (opcional) fecha de defensa
+
+% autor/a (para trabajos grupales, separar con \\ o \and)
+\author{Santiago Mercado Carbone}
+\authorEmail{s.mercadocarbone@usal.edu.ar}
+
+% autoridades que figuran en la portada (verificar cargos vigentes)
+\decano{Walter Oscar Rodríguez Esquivel}{Decano, Facultad de Ingeniería}
+\director{Germán Buchniv}{Director de las carreras Lic. en Sistemas de Información e Ingeniería en Informática}
+\profesor{Esteban Tissera}{Profesor, Facultad de Ingeniería}
+% \tutor{Nombre del tutor o tutora}{Cargo, Institución} % (opcional)
+
+% resumen / abstract
+\palabrasclave{marketplace educativo, tutorías particulares, inteligencia artificial, matching semántico, educación personalizada}
+\keywords{educational marketplace, private tutoring, artificial intelligence, semantic matching, personalized education}
+
+% segunda página: declaración de originalidad
+\secondpage{\input{preliminares/segunda-pagina}}
+
+% dedicatoria (opcional; descomentar para agregar una página de dedicatoria)
+% \dedication{\textit{A ...}}
+
+% portada: logo y marca de agua (opcionales)
+% \coverlogo{template/usal}            % logo superior (por defecto)
+% \coverwatermark{template/marca-agua} % marca de agua de fondo (vacío = sin marca)
+
+
+% -------------------------------------------------------------
+% RECURSOS
+% -------------------------------------------------------------
+\addbibresource{refs.bib}                 % bibliografía (BibTeX)
+\loadglsentries{preliminares/glosario}    % términos del glosario
+\loadglsentries{preliminares/siglas}      % siglas y acrónimos
+\loadglsentries{preliminares/simbolos}    % símbolos
+\input{custom-symbols}                    % macros y teoremas propios
+
+% índice general: 2 = hasta subsección (1.1.1 no se lista)
+\setcounter{tocdepth}{2}
+
+% evita títulos de sección huérfanos al pie de página
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\pretocmd{\section}{\Needspace{12\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{9\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{5\baselineskip}}{}{}
+
+%% Para imprimir solo la tapa con letra grande y sin marca de agua:
+%\begin{document}
+%    \makecover
+%\end{document}
+
+
+% =============================================================
+\begin{document}
+
+    % las páginas no se estiran para llenar (evita saltos de párrafo largos)
+    \raggedbottom
+
+    % portada, agradecimientos, resumen, declaración de IA, índices
+    \frontmatter
+
+    % cuerpo del trabajo: un archivo por capítulo, en el orden de entrega
+    \mainmatter
+    \input{capitulos/01-introduccion}
+    \input{capitulos/02-metodologia}
+    \input{capitulos/03-marco-teorico}
+    \input{capitulos/04-marco-tecnologico}
+    \input{capitulos/05-justificacion-economica}
+    \input{capitulos/06-riesgos}
+    \input{capitulos/07-resultados}
+    \input{capitulos/08-conclusiones}
+
+    % bibliografía
+    \backmatter
+
+    % apéndices: material producido por el autor (A, B, C...)
+    \begin{appendices}
+        \input{apendices/A-encuesta-validacion}
+        \input{apendices/B-entrevista}
+        \input{apendices/C-detalles-tecnicos}
+        \input{apendices/D-prompts-ia}
+        \input{apendices/E-defensa-precio}
+        \input{apendices/F-diagramas-uml}
+    \end{appendices}
+
+    % anexos: material de terceros o externo (I, II...)
+    \begin{anexos}
+        \input{anexos/I-repositorios}
+        \input{anexos/II-modelo-financiero}
+    \end{anexos}
+
+    % glosario, siglas y símbolos
+    \glosarios
+
+\end{document}
