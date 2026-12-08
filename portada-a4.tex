@@ -1,0 +1,73 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+% =============================================================
+%   PORTADA REDUCIDA EN A4 (archivo aparte)
+%   Misma portada que la del trabajo, en A4, pero solo con: logo,
+%   facultad y carrera, título, autor y ciclo lectivo (sin email ni
+%   autoridades). Genera portada-a4.pdf (una sola página). No cambia main.tex
+%   ni impresion.tex. Si cambian el título o los datos, copiarlos de
+%   main.tex.
+% =============================================================
+
+\documentclass[%
+    language=spanish,
+    guias=false,
+    pdfa=true,          % igual que main.tex (compilar con LuaLaTeX)
+]{usal-proyecto-final}
+
+% tamaño A4 (el de la clase, igual que main.tex)
+
+% datos (los mismos de main.tex)
+\title{Tinku: una plataforma digital de marketplace educativo para\\
+       conectar estudiantes y tutores académicos a escala nacional}
+\thesisHeader{Facultad de Ingeniería\\Proyecto Final de Ingeniería Informática}
+\academicYear{2026}
+\author{Santiago Mercado Carbone}
+
+\makeatletter
+\newcommand{\portadareducida}{%
+    % misma geometría que la portada del trabajo
+    \newgeometry{
+        top=2cm, bottom=2cm,
+        inner=4cm, outer=2cm,
+        headheight=0cm,includehead,includefoot
+    }
+    \fancyhf{}
+    \thispagestyle{empty}
+
+    % logo superior
+    {\hspace{-22.5mm}\noindent\printlogos[3.6cm]{\USAL@logo}}
+
+    % facultad y carrera
+    \begin{flushleft}
+    \vspace{7ex}
+    \normalsize\textsc{\@thesisHeader}
+
+    % título
+    \vspace{10ex}
+    \begin{spacing}{1.1}
+    \noindent\huge\textbf{\@title}
+    \end{spacing}
+    \end{flushleft}
+
+    % autor
+    \setstretch{1.25}
+    \vspace{1.2cm}
+    \begin{flushleft}
+        \large{\textbf{\@author}}
+    \end{flushleft}
+
+    % ciclo lectivo, al pie
+    \vspace*{\fill}
+    \begin{flushleft}
+    \normalsize\textsc{\USAL@academicyear~\@academicYear}
+    \end{flushleft}
+    \vspace{5mm}
+
+    \restoregeometry
+}
+\makeatother
+
+\begin{document}
+    \portadareducida
+\end{document}
