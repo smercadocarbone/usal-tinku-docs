@@ -62,6 +62,11 @@
     \fi\fi}
 \AddToHook{env/ganttchart/before}{\begin{adjustbox}{max width=\linewidth}}
 \AddToHook{env/ganttchart/after}{\end{adjustbox}}
+% - la portada tiene menos alto que en A4: se achican los espacios entre
+%   bloques para que "Ciclo lectivo" no pase a la página siguiente
+\patchcmd{\maketitle}{\vspace{10ex}}{\vspace{6ex}}{}{}
+\patchcmd{\maketitle}{\vspace{1.2cm}}{\vspace{0.8cm}}{}{}
+\patchcmd{\maketitle}{\vspace{0.9cm}}{\vspace{0.5cm}}{}{}
 % - los nombres largos con guion bajo (p. ej. V61\_\_m3\_...) pueden
 %   cortarse de línea después de cada guion bajo
 \DeclareRobustCommand{\_}{\ifmmode\mathunderscore\else\textunderscore\allowbreak\fi}
